@@ -1,0 +1,139 @@
+/*  GLOBAL STYLES  */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+.navbar {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ff4b6e !important;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero .btn-primary {
+  background-color: #ff4b6e;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.hero .btn-primary:hover {
+  background-color: #ff1f50;
+  transform: scale(1.05);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5 {
+  font-weight: 600;
+  color: #222;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  color: #ff4b6e;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn-outline-primary {
+  border-color: #ff4b6e;
+  color: #ff4b6e;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: #ff4b6e;
+  color: #fff;
+}
+
+/* Forms */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+box{
+  background-color: #ff6b6b;
+}
+.form-control:focus {
+  border-color: #ff4b6e;
+  box-shadow: 0 0 0 0.2rem rgba(255, 75, 110, 0.25);
+}
+
+/* Tables */
+table {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th {
+  background-color: #ff4b6e !important;
+  color: #fff !important;
+}
+
+/* Footer */
+footer {
+  font-size: 0.9rem;
+  background-color: #1b1b1b;
+}
+
+footer p {
+  margin: 0;
+  color: #bbb;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .hero {
+    height: 70vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+}

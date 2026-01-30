@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AITU Love | Members</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-danger" href="index.html">AITU Love ❤️</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" href="members.html">Members</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="text-center py-5 bg-light mt-5">
+    <h1 class="fw-bold">Meet Our Members 💞</h1>
+    <p class="text-muted">Connect with AITU students who share your interests and passions!</p>
+  </header>
+
+  <!-- Members Grid -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4" id="membersGrid">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Table of Members -->
+  <section class="pb-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Members Overview</h2>
+      <div class="table-responsive">
+        <table class="table table-striped table-bordered text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Interest</th>
+              <th>City</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Filled dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modals -->
+  <div class="modal fade" id="memberModal1" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+       <div class="modal-header">
+         <h5 class="modal-title">Aigerim T. — Software Engineer 💻</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+       </div>
+      <div class="modal-body">
+        Aigerim loves building projects with JavaScript and exploring nature with her camera. Looking for friends who share her love for hiking and coding.
+      </div>
+     </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="memberModal2" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+       <div class="modal-header">
+         <h5 class="modal-title">Dias K. — Cybersecurity Student 🔐</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+       </div>
+      <div class="modal-body">
+        Dias enjoys cybersecurity challenges, gaming, and discussing new tech trends. Open to meeting other AITU students interested in IT and eSports.
+      </div>
+     </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="memberModal3" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+       <div class="modal-header">
+         <h5 class="modal-title">Zarina S. — Ecology Student 🌿</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+       </div>
+      <div class="modal-body">
+        Zarina is passionate about protecting the environment, dancing, and meeting new people. She hopes to connect with students who care about sustainability and art.
+      </div>
+     </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-center text-light py-3">
+    <p class="mb-0">© 2025 AITU Love | Designed by Arlan Kadyr, SE-2434</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      // Fade-in
+      $(".member-card").hide().each(function(i) {
+        $(this).delay(i * 200).fadeIn(400);
+      });
+
+      // Hover 
+      $(".member-card").hover(
+        function() {
+          $(this).animate({ top: "-5px", opacity: 0.9 }, 200);
+        },
+        function() {
+          $(this).animate({ top: "0px", opacity: 1 }, 200);
+        }
+      );
+    });
+  </script>
+  <script>
+    // Load profiles from API and populate grid + table
+    (function () {
+      const API_BASE = 'http://localhost:3000';
+
+      async function load() {
+        try {
+          const res = await fetch(`${API_BASE}/api/profiles`);
+          const profiles = await res.json();
+
+          const grid = document.getElementById('membersGrid');
+          const tbody = document.querySelector('table tbody');
+          grid.innerHTML = '';
+          tbody.innerHTML = '';
+
+          profiles.forEach((p, i) => {
+            const img = p.photo || 'img/default-avatar.png';
+            const name = p.name || p.user?.email || 'User';
+            const dept = p.department || '—';
+            const interests = p.interests || '—';
+            const city = p.city || '—';
+
+            const col = document.createElement('div');
+            col.className = 'col-md-4';
+            col.innerHTML = `
+              <div class="card h-100 shadow-sm member-card">
+                <img src="${img}" class="card-img-top" alt="${name}">
+                <div class="card-body text-center">
+                  <h5 class="card-title">${name}</h5>
+                  <p class="card-text">${dept} | ${interests}</p>
+                </div>
+              </div>
+            `;
+            grid.appendChild(col);
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${name}</td>
+              <td>${dept}</td>
+              <td>${interests}</td>
+              <td>${city}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } catch (err) {
+          console.error('Failed to load profiles', err);
+        }
+      }
+
+      load();
+    })();
+  </script>
+</body>
+</html>
