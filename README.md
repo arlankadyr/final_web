@@ -252,7 +252,7 @@ Body:
 5. **Error Handling**: Centralized error middleware
 6. **CORS**: Configured for production deployment
 
-## 🌐 Deployment Guide
+
 
 
 ### Frontend Deployment
@@ -316,11 +316,6 @@ Body:
 
 ISC
 
-## 👤 Contact
-
-**Arlan Kadyr**  
-Student ID: SE-2434  
-Email: [Your Email]
 
 ---
 
