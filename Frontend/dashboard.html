@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AITU Love</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger" href="index.html">AITU Love ❤️</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning" href="#"
+                            onclick="logout(); return false;">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="text-center text-light d-flex align-items-center justify-content-center mt-5"
+        style="height:30vh; background:#ff4b6e;">
+        <div>
+            <h1 class="fw-bold">My Dashboard 💘</h1>
+            <p class="lead">Manage your profile and connections</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="container py-5">
+        <div class="row">
+            <!-- Profile Card -->
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0">My Profile</h5>
+                    </div>
+                    <div class="card-body" id="profileCard">
+                        <p class="text-center"><em>Loading...</em></p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-sm btn-danger w-100" data-bs-toggle="modal"
+                            data-bs-target="#editProfileModal">Edit Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Matches -->
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">My Match Requests</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-tabs mb-3" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#received"
+                                    role="tab">Received</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#sent"
+                                    role="tab">Sent</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="received" role="tabpanel">
+                                <div id="receivedMatches">Loading...</div>
+                            </div>
+                            <div class="tab-pane fade" id="sent" role="tabpanel">
+                                <div id="sentMatches">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit My Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProfileForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="editFirstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="editLastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Bio</label>
+                            <textarea class="form-control" id="editBio" rows="3" maxlength="500"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Hobbies</label>
+                                <input type="text" class="form-control" id="editHobbies">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Department</label>
+                                <input type="text" class="form-control" id="editDepartment">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">City</label>
+                                <input type="text" class="form-control" id="editCity">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Looking For</label>
+                                <select class="form-select" id="editLookingFor">
+                                    <option value="any">Any</option>
+                                    <option value="friendship">Friendship</option>
+                                    <option value="relationship">Relationship</option>
+                                    <option value="study-partner">Study Partner</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-danger">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-center text-light py-3 mt-5">
+        <p class="mb-0">© 2025 AITU Love | Created by Arlan Kadyr</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        requireAuth(); // Ensure user is logged in
+
+        let currentProfile = null;
+
+        // Load profile
+        async function loadProfile() {
+            try {
+                const res = await fetch(`${API_BASE}/api/profiles/me`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+
+                if (!res.ok) throw new Error('Failed to load profile');
+
+                const data = await res.json();
+                currentProfile = data.data;
+
+                document.getElementById('profileCard').innerHTML = `
+        <div class="text-center mb-3">
+          <img src="${currentProfile.photo || 'img/default-avatar.png'}" class="rounded-circle" style="width:100px;height:100px;object-fit:cover;" alt="Profile">
+        </div>
+        <h5 class="text-center">${currentProfile.firstName} ${currentProfile.lastName}</h5>
+        <p class="text-muted text-center">${currentProfile.gender || ''}</p>
+        <p><strong>Department:</strong> ${currentProfile.department || 'N/A'}</p>
+        <p><strong>Hobbies:</strong> ${currentProfile.hobbies || 'N/A'}</p>
+        <p><strong>City:</strong> ${currentProfile.city || 'N/A'}</p>
+        <p><strong>Looking for:</strong> ${currentProfile.lookingFor || 'any'}</p>
+      `;
+
+                // Populate edit form
+                document.getElementById('editFirstName').value = currentProfile.firstName || '';
+                document.getElementById('editLastName').value = currentProfile.lastName || '';
+                document.getElementById('editBio').value = currentProfile.bio || '';
+                document.getElementById('editHobbies').value = currentProfile.hobbies || '';
+                document.getElementById('editDepartment').value = currentProfile.department || '';
+                document.getElementById('editCity').value = currentProfile.city || '';
+                document.getElementById('editLookingFor').value = currentProfile.lookingFor || 'any';
+            } catch (err) {
+                document.getElementById('profileCard').innerHTML = `<p class="text-danger">${err.message}</p>`;
+            }
+        }
+
+        // Load matches
+        async function loadMatches() {
+            try {
+                const res = await fetch(`${API_BASE}/api/matches/me`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+
+                if (!res.ok) throw new Error('Failed to load matches');
+
+                const data = await res.json();
+                const matches = data.data || [];
+
+                const received = matches.filter(m => m.recipient._id === currentProfile._id);
+                const sent = matches.filter(m => m.requester._id === currentProfile._id);
+
+                // Received matches
+                if (received.length === 0) {
+                    document.getElementById('receivedMatches').innerHTML = '<p class="text-muted">No received requests</p>';
+                } else {
+                    document.getElementById('receivedMatches').innerHTML = received.map(m => `
+          <div class="card mb-2">
+            <div class="card-body">
+              <h6>${m.requester.firstName} ${m.requester.lastName}</h6>
+              <p class="mb-1">${m.message || 'No message'}</p>
+              <span class="badge bg-${m.status === 'pending' ? 'warning' : m.status === 'accepted' ? 'success' : 'danger'}">${m.status}</span>
+              ${m.status === 'pending' ? `
+                <div class="mt-2">
+                  <button class="btn btn-sm btn-success" onclick="respondToMatch('${m._id}', 'accepted')">Accept</button>
+                  <button class="btn btn-sm btn-danger" onclick="respondToMatch('${m._id}', 'rejected')">Reject</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `).join('');
+                }
+
+                // Sent matches
+                if (sent.length === 0) {
+                    document.getElementById('sentMatches').innerHTML = '<p class="text-muted">No sent requests</p>';
+                } else {
+                    document.getElementById('sentMatches').innerHTML = sent.map(m => `
+          <div class="card mb-2">
+            <div class="card-body">
+              <h6>${m.recipient.firstName} ${m.recipient.lastName}</h6>
+              <p class="mb-1">${m.message || 'No message'}</p>
+              <span class="badge bg-${m.status === 'pending' ? 'warning' : m.status === 'accepted' ? 'success' : 'danger'}">${m.status}</span>
+            </div>
+          </div>
+        `).join('');
+                }
+            } catch (err) {
+                document.getElementById('receivedMatches').innerHTML = `<p class="text-danger">${err.message}</p>`;
+            }
+        }
+
+        // Respond to match
+        async function respondToMatch(matchId, status) {
+            try {
+                const res = await fetch(`${API_BASE}/api/matches/respond/${matchId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${getToken()}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status })
+                });
+
+                if (!res.ok) throw new Error('Failed to respond');
+
+                alert(`Match ${status}!`);
+                loadMatches();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        // Edit profile
+        document.getElementById('editProfileForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const payload = {
+                firstName: document.getElementById('editFirstName').value,
+                lastName: document.getElementById('editLastName').value,
+                bio: document.getElementById('editBio').value,
+                hobbies: document.getElementById('editHobbies').value,
+                department: document.getElementById('editDepartment').value,
+                city: document.getElementById('editCity').value,
+                lookingFor: document.getElementById('editLookingFor').value
+            };
+
+            try {
+                const res = await fetch(`${API_BASE}/api/profiles/me`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${getToken()}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) throw new Error('Failed to update profile');
+
+                alert('Profile updated successfully!');
+                bootstrap.Modal.getInstance(document.getElementById('editProfileModal')).hide();
+                loadProfile();
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+
+        // Load data on page load
+        loadProfile().then(() => loadMatches());
+    </script>
+</body>
+
+</html>

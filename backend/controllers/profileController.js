@@ -5,7 +5,26 @@ const Profile = require('../models/Profile');
 // @access  Public
 exports.getProfiles = async (req, res) => {
   try {
-    const profiles = await Profile.find({ isActive: true }).populate('user', 'email');
+    // Build query based on filters
+    const query = { isActive: true };
+    
+    if (req.query.gender) {
+      query.gender = req.query.gender;
+    }
+    
+    if (req.query.lookingFor) {
+      query.lookingFor = req.query.lookingFor;
+    }
+    
+    if (req.query.department) {
+      query.department = { $regex: req.query.department, $options: 'i' };
+    }
+
+    if (req.query.country) {
+      query.country = { $regex: req.query.country, $options: 'i' };
+    }
+    
+    const profiles = await Profile.find(query).populate('user', 'email');
     res.status(200).json(profiles);
   } catch (error) {
     console.error(error);
